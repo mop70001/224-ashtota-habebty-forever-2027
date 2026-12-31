@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, Darling Habebty Tota ❤️</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Great Vibes, Playfair Display, Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Canvas Confetti for New Year celebration -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-deep: #1a0710;
+      --bg-mid: #2d0b1a;
+      --gold: #f5d380;
+      --rose-gold: #f3b5c4;
+      --accent: #e11d48;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top center, #4a1228 0%, #240814 45%, #12040a 100%);
+      color: #fff6f8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-elegant {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Twinkling stars background */
+    #stars-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      background: radial-gradient(circle, #ffe9b3 0%, rgba(255, 233, 179, 0) 70%);
+      border-radius: 50%;
+      opacity: 0.2;
+      animation: twinkle var(--duration, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.15;
+        transform: scale(0.8);
+      }
+      50% {
+        opacity: 0.95;
+        transform: scale(1.25);
+      }
+    }
+
+    /* Floating subtle hearts */
+    .floating-heart {
+      position: fixed;
+      bottom: -30px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      animation: floatUp var(--float-dur, 10s) linear infinite;
+      animation-delay: var(--float-delay, 0s);
+      filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.45));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.7) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.5;
+      }
+      80% {
+        opacity: 0.35;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(25px) scale(1.1) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* Glowing romantic frame around the hero photo */
+    .photo-frame {
+      position: relative;
+      border-radius: 1.75rem;
+      padding: 6px;
+      background: linear-gradient(135deg, rgba(245, 211, 128, 0.85), rgba(225, 29, 72, 0.6), rgba(243, 181, 196, 0.85));
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.65),
+        0 0 40px rgba(225, 29, 72, 0.28),
+        0 0 80px rgba(245, 211, 128, 0.14);
+    }
+
+    .photo-inner {
+      position: relative;
+      border-radius: 1.45rem;
+      overflow: hidden;
+      background: #1a0710;
+    }
+
+    /* Keep faces fully visible with smart object-position */
+    .hero-img {
+      width: 100%;
+      height: auto;
+      max-height: 76vh;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    /* Glassmorphism overlay at bottom of photo */
+    .glass-overlay {
+      background: linear-gradient(
+        180deg,
+        rgba(20, 5, 12, 0.08) 0%,
+        rgba(26, 7, 16, 0.72) 35%,
+        rgba(18, 4, 10, 0.90) 100%
+      );
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(245, 211, 128, 0.25);
+    }
+
+    .countdown-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(245, 211, 128, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .card-glass {
+      background: rgba(34, 9, 20, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 211, 128, 0.28);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Animated lock pulse */
+    @keyframes gentlePulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(245, 211, 128, 0.4);
+      }
+      50% {
+        transform: scale(1.06);
+        box-shadow: 0 0 24px 6px rgba(245, 211, 128, 0.18);
+      }
+    }
+
+    .lock-badge {
+      animation: gentlePulse 2.8s ease-in-out infinite;
+    }
+
+    /* Reveal animation for the unlocked letter */
+    @keyframes revealLetter {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .letter-reveal {
+      animation: revealLetter 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+  <!-- Subtle top-right Customize button -->
+  <button
+    id="open-editor-btn"
+    type="button"
+    title="تعديل الصورة والرسالة"
+    class="fixed top-4 right-4 z-40 inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-amber-200/30 text-amber-100 text-xs font-medium backdrop-blur-md shadow-lg transition-all active:scale-95 cursor-pointer"
+  >
+    <span>✏️</span>
+    <span class="hidden sm:inline">تعديل الصورة والرسالة</span>
+  </button>
+
+  <!-- Main Content Wrapper -->
+  <main class="relative z-10 w-full max-w-2xl flex flex-col items-center gap-7">
+
+    <!-- Subtle top badge -->
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-amber-200/30 text-amber-100 text-xs sm:text-sm tracking-wide shadow-lg backdrop-blur-md">
+      <span>💍</span>
+      <span>Counting down to 2027 &amp; Our Wedding in June</span>
+      <span>✨</span>
+    </div>
+
+    <!-- Centered Hero Photo with Overlaid Greeting & Countdown -->
+    <section class="w-full photo-frame">
+      <div class="photo-inner">
+        <!-- Uploaded Photo -->
+        <img
+          id="hero-photo"
+          src="image_a1c8d2.jpg"
+          alt="Me and my darling fiancée Tota"
+          class="hero-img"
+          onerror="this.onerror=null; this.src='https://placehold.co/900x1200/2d0b1a/f5d380?text=Our+Special+Moment+image_a1c8d2.jpg';"
+        />
+
+        <!-- Translucent Glassmorphism Overlay at Bottom -->
+        <div class="glass-overlay absolute inset-x-0 bottom-0 px-3 py-4 sm:px-6 sm:py-5 text-center">
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-amber-200/90 font-medium mb-1">
+            Cairo Time · EET (UTC+2)
+          </p>
+
+          <h1 id="hero-headline" class="font-script text-3xl sm:text-4xl md:text-5xl text-amber-100 leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)] mb-3">
+            Happy New Year 2027, Darling Habebty Tota
+          </h1>
+
+          <!-- Countdown Timer Grid -->
+          <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md mx-auto">
+            <div class="countdown-box rounded-xl py-2 px-1 sm:py-2.5 sm:px-2">
+              <div id="days" class="font-serif-elegant text-xl sm:text-3xl font-bold text-amber-200 leading-none">00</div>
+              <div class="text-[10px] sm:text-xs uppercase tracking-wider text-rose-100/80 mt-1">Days</div>
+            </div>
+            <div class="countdown-box rounded-xl py-2 px-1 sm:py-2.5 sm:px-2">
+              <div id="hours" class="font-serif-elegant text-xl sm:text-3xl font-bold text-amber-200 leading-none">00</div>
+              <div class="text-[10px] sm:text-xs uppercase tracking-wider text-rose-100/80 mt-1">Hours</div>
+            </div>
+            <div class="countdown-box rounded-xl py-2 px-1 sm:py-2.5 sm:px-2">
+              <div id="minutes" class="font-serif-elegant text-xl sm:text-3xl font-bold text-amber-200 leading-none">00</div>
+              <div class="text-[10px] sm:text-xs uppercase tracking-wider text-rose-100/80 mt-1">Minutes</div>
+            </div>
+            <div class="countdown-box rounded-xl py-2 px-1 sm:py-2.5 sm:px-2">
+              <div id="seconds" class="font-serif-elegant text-xl sm:text-3xl font-bold text-rose-200 leading-none">00</div>
+              <div class="text-[10px] sm:text-xs uppercase tracking-wider text-rose-100/80 mt-1">Seconds</div>
+            </div>
+          </div>
+
+          <!-- Celebration Banner (Shown once unlocked) -->
+          <div id="new-year-banner" class="hidden mt-3 text-sm sm:text-base font-medium text-amber-200 animate-pulse">
+            🎉 Happy New Year 2027! Welcome to our wedding year, habebty! ❤️
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Locked / Unlocked Love Letter Section -->
+    <section class="w-full card-glass rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+      <!-- Locked State -->
+      <div id="locked-card" class="flex flex-col items-center gap-4">
+        <div class="lock-badge w-16 h-16 rounded-full bg-gradient-to-br from-amber-200/25 to-rose-500/25 border border-amber-200/50 flex items-center justify-center text-3xl">
+          🔒
+        </div>
+        <h2 class="font-serif-elegant text-xl sm:text-2xl text-amber-100">
+          A Secret Love Letter for You
+        </h2>
+        <p class="text-sm sm:text-base text-rose-100/85 max-w-md leading-relaxed">
+          Your New Year letter unlocks at midnight (Egypt Time) ✨<br />
+          <span class="text-amber-200/80 text-xs sm:text-sm">January 1, 2027 · 00:00:00 Cairo Time</span>
+        </p>
+
+        <!-- Subtle Sender Preview Toggle -->
+        <button
+          id="preview-toggle-btn"
+          type="button"
+          class="mt-2 text-xs text-rose-200/70 hover:text-amber-200 underline underline-offset-4 transition-colors cursor-pointer"
+        >
+          Preview Letter (for sender)
+        </button>
+      </div>
+
+      <!-- Unlocked State (Love Letter) -->
+      <div id="unlocked-card" class="hidden flex-col items-center text-center letter-reveal">
+        <div class="text-3xl mb-3">💌✨</div>
+        <h2 class="font-script text-3xl sm:text-4xl text-amber-200 mb-4">
+          My Dearest Tota
+        </h2>
+        <div id="letter-body" class="space-y-4 text-sm sm:text-base md:text-lg text-rose-50/95 leading-relaxed font-light max-w-xl mx-auto text-center whitespace-pre-line">
+          My dearest Tota, Happy New Year 2027! Every second leading up to this moment has been brighter with you by my side. Looking forward to June when you officially become my wife and we begin our forever together. I love you more than words can ever say. Forever yours.
+        </div>
+
+        <button
+          id="hide-preview-btn"
+          type="button"
+          class="hidden mt-6 text-xs text-rose-200/70 hover:text-amber-200 underline underline-offset-4 transition-colors cursor-pointer"
+        >
+          Back to locked view
+        </button>
+      </div>
+    </section>
+
+    <!-- Share & Copy Actions -->
+    <section class="w-full flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pb-6">
+      <button
+        id="copy-link-btn"
+        type="button"
+        class="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-amber-200/40 text-amber-100 font-medium text-sm sm:text-base shadow-lg backdrop-blur-md transition-all active:scale-95 cursor-pointer"
+      >
+        <svg class="w-5 h-5 text-amber-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+        </svg>
+        <span>Copy Link</span>
+      </button>
+
+      <a
+        id="whatsapp-share-btn"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-medium text-sm sm:text-base shadow-[0_10px_25px_rgba(16,185,129,0.35)] transition-all active:scale-95"
+      >
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+          <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.25-1.64a11.9 11.9 0 005.81 1.48h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.4zM12.06 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.85 9.85 0 01-1.51-5.23c0-5.44 4.43-9.87 9.87-9.87 2.64 0 5.12 1.03 6.98 2.9a9.81 9.81 0 012.89 6.98c0 5.44-4.43 9.83-9.87 9.83zm5.42-7.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+        </svg>
+        <span>Share on WhatsApp</span>
+      </a>
+    </section>
+
+    <footer class="text-center text-xs text-rose-200/50 pb-4">
+      Made with endless love for Tota · Forever starts in June 2027 💍
+    </footer>
+  </main>
+
+  <!-- Customize / Edit Modal -->
+  <div
+    id="editor-modal"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="editor-title"
+  >
+    <div class="w-full max-w-lg card-glass rounded-3xl p-5 sm:p-7 text-right max-h-[90vh] overflow-y-auto" dir="rtl">
+      <div class="flex items-center justify-between mb-4 border-b border-amber-200/20 pb-3">
+        <h2 id="editor-title" class="text-lg sm:text-xl font-semibold text-amber-100 flex items-center gap-2">
+          <span>✏️</span>
+          <span>تعديل الصورة والرسالة</span>
+        </h2>
+        <button
+          id="close-editor-btn"
+          type="button"
+          class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-rose-100 flex items-center justify-center cursor-pointer"
+          aria-label="إغلاق"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-4 text-sm">
+        <!-- Upload Photo -->
+        <div>
+          <label class="block text-amber-200/90 mb-1.5 font-medium">
+            رفع صورة جديدة (يتم ضغطها تلقائياً للرابط):
+          </label>
+          <input
+            id="photo-file-input"
+            type="file"
+            accept="image/*"
+            class="w-full text-xs text-rose-100 file:ml-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-amber-200 file:text-[#2d0b1a] hover:file:bg-amber-300 cursor-pointer"
+          />
+          <p id="photo-status" class="text-[11px] text-rose-200/70 mt-1"></p>
+        </div>
+
+        <!-- Or Image URL -->
+        <div>
+          <label for="photo-url-input" class="block text-amber-200/90 mb-1.5 font-medium">
+            أو ضع رابط صورة مباشر (Image URL):
+          </label>
+          <input
+            id="photo-url-input"
+            type="url"
+            dir="ltr"
+            placeholder="https://example.com/photo.jpg"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-amber-200/30 text-white placeholder-rose-200/40 focus:outline-none focus:border-amber-300"
+          />
+        </div>
+
+        <!-- Headline -->
+        <div>
+          <label for="headline-input" class="block text-amber-200/90 mb-1.5 font-medium">
+            العنوان على الصورة (Headline):
+          </label>
+          <input
+            id="headline-input"
+            type="text"
+            dir="ltr"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-amber-200/30 text-white focus:outline-none focus:border-amber-300"
+          />
+        </div>
+
+        <!-- Love Letter Message -->
+        <div>
+          <label for="message-input" class="block text-amber-200/90 mb-1.5 font-medium">
+            الرسالة السرية (تُفتح في السنة الجديدة):
+          </label>
+          <textarea
+            id="message-input"
+            rows="4"
+            dir="ltr"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-amber-200/30 text-white focus:outline-none focus:border-amber-300 resize-y"
+          ></textarea>
+        </div>
+
+        <!-- Size Warning -->
+        <div
+          id="url-warning"
+          class="hidden p-3 rounded-xl bg-amber-500/20 border border-amber-300/40 text-amber-100 text-xs leading-relaxed"
+        >
+          ⚠️ تنبيه: الصورة المرفوعة كبيرة نسبياً مما قد يجعل الرابط طويلاً جداً في بعض التطبيقات. يمكنك استخدام رابط صورة مباشر (Image URL) لرابط أقصر وأسرع.
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <button
+            id="save-changes-btn"
+            type="button"
+            class="flex-1 py-2.5 px-4 rounded-full bg-gradient-to-r from-amber-300 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-[#2d0b1a] font-semibold shadow-lg transition-all active:scale-95 cursor-pointer"
+          >
+            حفظ وتحديث الرابط 🔗
+          </button>
+          <button
+            id="reset-default-btn"
+            type="button"
+            class="py-2.5 px-4 rounded-full bg-white/10 hover:bg-white/20 border border-rose-200/30 text-rose-100 text-xs transition-all cursor-pointer"
+          >
+            استعادة الافتراضي
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-16 opacity-0 pointer-events-none z-50 px-5 py-2.5 rounded-full bg-amber-100 text-[#2d0b1a] font-semibold text-sm shadow-2xl border border-amber-300"
+  >
+    تم نسخ الرابط بنجاح! يمكنك إرساله الآن 💖
+  </div>
+
+  <script>
+    // Target: January 1, 2027 00:00:00 Egypt Time (Africa/Cairo, UTC+2 in winter)
+    const TARGET_TIMESTAMP = new Date('2027-01-01T00:00:00+02:00').getTime();
+
+    const DEFAULT_STATE = {
+      headline: 'Happy New Year 2027, Darling Habebty Tota',
+      message: 'My dearest Tota, Happy New Year 2027! Every second leading up to this moment has been brighter with you by my side. Looking forward to June when you officially become my wife and we begin our forever together. I love you more than words can ever say. Forever yours.',
+      image: 'image_a1c8d2.jpg'
+    };
+
+    const STORAGE_KEY = 'tota_new_year_2027_custom';
+
+    const heroPhoto = document.getElementById('hero-photo');
+    const heroHeadline = document.getElementById('hero-headline');
+    const letterBody = document.getElementById('letter-body');
+
+    const openEditorBtn = document.getElementById('open-editor-btn');
+    const closeEditorBtn = document.getElementById('close-editor-btn');
+    const editorModal = document.getElementById('editor-modal');
+    const photoFileInput = document.getElementById('photo-file-input');
+    const photoUrlInput = document.getElementById('photo-url-input');
+    const photoStatus = document.getElementById('photo-status');
+    const headlineInput = document.getElementById('headline-input');
+    const messageInput = document.getElementById('message-input');
+    const urlWarning = document.getElementById('url-warning');
+    const saveChangesBtn = document.getElementById('save-changes-btn');
+    const resetDefaultBtn = document.getElementById('reset-default-btn');
+
+    let currentState = { ...DEFAULT_STATE };
+    let pendingImageData = null;
+
+    // UTF-8 safe Base64 encode/decode for URL hash
+    function encodeState(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
+      let binary = '';
+      bytes.forEach((b) => (binary += String.fromCharCode(b)));
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeState(str) {
+      let base64 = str.replace(/-/g, '+').replace(/_/g, '/');
+      while (base64.length % 4) base64 += '=';
+      const binary = atob(base64);
+      const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+      const json = new TextDecoder().decode(bytes);
+      return JSON.parse(json);
+    }
+
+    // Apply state to DOM
+    function applyState(state) {
+      currentState = {
+        headline: state.headline || DEFAULT_STATE.headline,
+        message: state.message || DEFAULT_STATE.message,
+        image: state.image || DEFAULT_STATE.image
+      };
+      heroHeadline.textContent = currentState.headline;
+      letterBody.textContent = currentState.message;
+      heroPhoto.src = currentState.image;
+      setupWhatsAppShare();
+    }
+
+    // Load state from URL hash (#data=...) first, then localStorage fallback
+    function loadSavedState() {
+      const hash = window.location.hash || '';
+      if (hash.includes('data=')) {
+        try {
+          const encoded = hash.split('data=')[1].split('&')[0];
+          const parsed = decodeState(encoded);
+          applyState(parsed);
+          return;
+        } catch (e) {
+          console.warn('Could not decode URL hash data:', e);
+        }
+      }
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          applyState(JSON.parse(stored));
+          return;
+        }
+      } catch (e) {
+        console.warn('Could not read localStorage:', e);
+      }
+      applyState(DEFAULT_STATE);
+    }
+
+    // Compress uploaded image via HTML5 Canvas (max 800px, JPEG ~0.65)
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const MAX_SIZE = 800;
+            let { width, height } = img;
+            if (width > height && width > MAX_SIZE) {
+              height = Math.round((height * MAX_SIZE) / width);
+              width = MAX_SIZE;
+            } else if (height >= width && height > MAX_SIZE) {
+              width = Math.round((width * MAX_SIZE) / height);
+              height = MAX_SIZE;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', 0.65));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Editor modal open/close
+    function openEditor() {
+      headlineInput.value = currentState.headline;
+      messageInput.value = currentState.message;
+      photoUrlInput.value = currentState.image.startsWith('http') ? currentState.image : '';
+      photoFileInput.value = '';
+      photoStatus.textContent = '';
+      pendingImageData = null;
+      urlWarning.classList.add('hidden');
+      editorModal.classList.remove('hidden');
+    }
+
+    function closeEditor() {
+      editorModal.classList.add('hidden');
+    }
+
+    openEditorBtn.addEventListener('click', openEditor);
+    closeEditorBtn.addEventListener('click', closeEditor);
+    editorModal.addEventListener('click', (e) => {
+      if (e.target === editorModal) closeEditor();
+    });
+
+    photoFileInput.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      photoStatus.textContent = 'جاري ضغط الصورة...';
+      try {
+        pendingImageData = await compressImage(file);
+        const kb = Math.round((pendingImageData.length * 0.75) / 1024);
+        photoStatus.textContent = `✅ تم تجهيز الصورة بنجاح (حجم مضغوط: ~${kb} KB)`;
+        if (pendingImageData.length > 25000) {
+          urlWarning.classList.remove('hidden');
+        } else {
+          urlWarning.classList.add('hidden');
+        }
+      } catch (err) {
+        photoStatus.textContent = '❌ حدث خطأ أثناء قراءة الصورة.';
+        pendingImageData = null;
+      }
+    });
+
+    // Save changes to URL hash (#data=...) & localStorage
+    saveChangesBtn.addEventListener('click', () => {
+      const newHeadline = headlineInput.value.trim() || DEFAULT_STATE.headline;
+      const newMessage = messageInput.value.trim() || DEFAULT_STATE.message;
+      const typedUrl = photoUrlInput.value.trim();
+
+      let newImage = currentState.image;
+      if (pendingImageData) {
+        newImage = pendingImageData;
+      } else if (typedUrl) {
+        newImage = typedUrl;
+      }
+
+      const nextState = {
+        headline: newHeadline,
+        message: newMessage,
+        image: newImage
+      };
+
+      applyState(nextState);
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+      } catch (e) {
+        console.warn('localStorage save skipped:', e);
+      }
+
+      const encoded = encodeState(nextState);
+      window.location.hash = `data=${encoded}`;
+      setupWhatsAppShare();
+
+      if (window.location.href.length > 16000) {
+        urlWarning.classList.remove('hidden');
+      }
+
+      showToast('تم حفظ التعديلات وتحديث الرابط! يمكنك الآن نسخ الرابط 🔗');
+      closeEditor();
+    });
+
+    // Reset to default photo & letter
+    resetDefaultBtn.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      window.location.hash = '';
+      applyState(DEFAULT_STATE);
+      showToast('تمت استعادة الصورة والرسالة الافتراضية ✨');
+      closeEditor();
+    });
+
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minutesEl = document.getElementById('minutes');
+    const secondsEl = document.getElementById('seconds');
+    const lockedCard = document.getElementById('locked-card');
+    const unlockedCard = document.getElementById('unlocked-card');
+    const newYearBanner = document.getElementById('new-year-banner');
+    const previewToggleBtn = document.getElementById('preview-toggle-btn');
+    const hidePreviewBtn = document.getElementById('hide-preview-btn');
+    const copyLinkBtn = document.getElementById('copy-link-btn');
+    const whatsappBtn = document.getElementById('whatsapp-share-btn');
+    const toastEl = document.getElementById('toast');
+
+    let isUnlocked = false;
+    let celebrationTriggered = false;
+
+    // Pad numbers to 2 digits
+    function pad(num) {
+      return String(num).padStart(2, '0');
+    }
+
+    // Generate twinkling stars background
+    function createStars() {
+      const container = document.getElementById('stars-container');
+      const starCount = window.innerWidth < 640 ? 45 : 80;
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 3.5 + 1.5;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+        star.style.setProperty('--delay', `${Math.random() * 4}s`);
+        container.appendChild(star);
+      }
+    }
+
+    // Generate gentle floating hearts
+    function createFloatingHearts() {
+      const emojis = ['❤️', '💖', '✨', '💕'];
+      const count = 10;
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'floating-heart';
+        heart.textContent = emojis[i % emojis.length];
+        heart.style.left = `${Math.random() * 96 + 2}%`;
+        heart.style.fontSize = `${Math.random() * 12 + 14}px`;
+        heart.style.setProperty('--float-dur', `${Math.random() * 8 + 10}s`);
+        heart.style.setProperty('--float-delay', `${Math.random() * 10}s`);
+        document.body.appendChild(heart);
+      }
+    }
+
+    // Celebratory confetti / fireworks burst
+    function launchCelebration() {
+      if (typeof confetti !== 'function') return;
+      const duration = 5000;
+      const end = Date.now() + duration;
+
+      const colors = ['#f5d380', '#e11d48', '#f3b5c4', '#ffffff'];
+
+      (function frame() {
+        confetti({
+          particleCount: 4,
+          angle: 60,
+          spread: 60,
+          origin: { x: 0, y: 0.7 },
+          colors
+        });
+        confetti({
+          particleCount: 4,
+          angle: 120,
+          spread: 60,
+          origin: { x: 1, y: 0.7 },
+          colors
+        });
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        }
+      })();
+    }
+
+    // Reveal the unlocked love letter
+    function unlockLetter(isPreview = false) {
+      lockedCard.classList.add('hidden');
+      unlockedCard.classList.remove('hidden');
+      unlockedCard.classList.add('flex');
+
+      if (isPreview && !isUnlocked) {
+        hidePreviewBtn.classList.remove('hidden');
+      } else {
+        hidePreviewBtn.classList.add('hidden');
+        newYearBanner.classList.remove('hidden');
+        if (!celebrationTriggered) {
+          celebrationTriggered = true;
+          launchCelebration();
+        }
+      }
+    }
+
+    // Update countdown timer every second
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = TARGET_TIMESTAMP - now;
+
+      if (diff <= 0) {
+        daysEl.textContent = '00';
+        hoursEl.textContent = '00';
+        minutesEl.textContent = '00';
+        secondsEl.textContent = '00';
+        if (!isUnlocked) {
+          isUnlocked = true;
+          unlockLetter(false);
+        }
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      daysEl.textContent = pad(days);
+      hoursEl.textContent = pad(hours);
+      minutesEl.textContent = pad(minutes);
+      secondsEl.textContent = pad(seconds);
+    }
+
+    // Toast helper
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('translate-y-16', 'opacity-0');
+      toastEl.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toastEl.classList.remove('translate-y-0', 'opacity-100');
+        toastEl.classList.add('translate-y-16', 'opacity-0');
+      }, 2600);
+    }
+
+    // Setup WhatsApp Share URL
+    function setupWhatsAppShare() {
+      const currentUrl = window.location.href;
+      const text = `${currentState.headline} ❤️\nكل سنة وإنتِ طيبة يا توتا ودايماً مع بعض، مستنيكي تفتحي الرسالة في السنة الجديدة ✨\n${currentUrl}`;
+      whatsappBtn.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    }
+
+    // Copy Link handler (uses execCommand fallback for iframe compatibility)
+    copyLinkBtn.addEventListener('click', () => {
+      const url = window.location.href;
+      const tempInput = document.createElement('input');
+      tempInput.value = url;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ الرابط بنجاح! يمكنك إرساله الآن 💖');
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('تم نسخ الرابط بنجاح! يمكنك إرساله الآن 💖'));
+        }
+      } finally {
+        document.body.removeChild(tempInput);
+      }
+    });
+
+    // Sender preview toggle listeners
+    previewToggleBtn.addEventListener('click', () => unlockLetter(true));
+    hidePreviewBtn.addEventListener('click', () => {
+      if (!isUnlocked) {
+        unlockedCard.classList.add('hidden');
+        unlockedCard.classList.remove('flex');
+        lockedCard.classList.remove('hidden');
+      }
+    });
+
+    // Initialize everything on load
+    window.addEventListener('load', () => {
+      loadSavedState();
+      createStars();
+      createFloatingHearts();
+      setupWhatsAppShare();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    });
+  </script>
+</body>
+</html>
